@@ -1,0 +1,231 @@
+/* Header 컨테이너 */
+.header {
+  height: clamp(80px, 8vh, 100px);  /* 1200px에서 96px */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: clamp(15px, 1.5vh, 20px);  /* 1200px에서 18px */
+  padding-left: clamp(3vw, 4vw, 6vw);  /* 1920px에서 77px */
+  padding-right: clamp(60px, 5vw, 100px);  /* 1920px에서 96px */
+  position: relative;
+  z-index: 10;
+}
+
+
+/* 로고 섹션 */
+.logo-section {
+  width: clamp(200px, 18vw, 320px);  /* 1920px에서 346px */
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);  /* 1920px에서 19px */
+}
+
+.logo {
+  max-width: clamp(150px, 12vw, 220px);  /* 1920px에서 230px */
+  max-height: clamp(40px, 4vh, 60px);  /* 1200px에서 48px */
+  width: auto;
+  height: auto;
+  margin-left: clamp(20px, 2vw, 35px);  /* 1920px에서 38px */
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.0);
+  padding: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 1.5vw, 26px);  /* 1920px에서 29px */
+  padding-left: clamp(60px, 4vw, 80px);  /* 1920px에서 77px */
+  border-radius: 8px;
+}
+
+.logo img {
+  max-width: clamp(150px, 12vw, 220px);  /* 1920px에서 230px */
+  max-height: clamp(40px, 4vh, 60px);  /* 1200px에서 48px */
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 타이틀 섹션 */
+.title-section {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 1;
+}
+
+.title {
+  font-size: clamp(18px, 1.6vw, 28px);  /* 기존: clamp(20px, 2vw, 32px) */
+  font-weight: bold;
+  margin-bottom: clamp(3px, 0.4vh, 6px);
+  line-height: 1.2;
+}
+
+.datetime {
+  font-size: clamp(12px, 1vw, 18px);  /* 기존: clamp(14px, 1.2vw, 20px) */
+  opacity: 0.8;
+}
+
+/* 상단 버튼들 */
+.top-buttons {
+  width: clamp(200px, 18vw, 320px);  /* 1920px에서 346px */
+  display: flex;
+  gap: clamp(10px, 1vw, 16px);  /* 1920px에서 19px */
+  justify-content: flex-end;
+}
+
+.icon-button {
+  width: clamp(80px, 6vw, 110px);  /* 1920px에서 115px */
+  height: clamp(60px, 6vh, 80px);  /* 1200px에서 72px */
+  background: rgba(0, 0, 0, 0.0);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 0.8vw, 14px);
+  transition: all 0.3s ease;
+  padding: clamp(6px, 0.8vh, 10px);  /* 1200px에서 10px */
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.icon-button.selected {
+  background: rgba(80, 178, 210, 0.3);
+  border: 2px solid #50B2D2;
+  padding: clamp(8px, 1vh, 12px);
+}
+
+.icon-image {
+  max-width: clamp(24px, 2vw, 36px);  /* 기존: clamp(28px, 2.3vw, 40px) */
+  max-height: clamp(24px, 2.4vh, 36px);  /* 기존: clamp(28px, 2.8vh, 40px) */
+  width: auto;
+  height: auto;
+  margin-bottom: clamp(6px, 0.8vh, 10px);
+  object-fit: contain;
+  flex-shrink: 0;  
+  
+}
+
+
+/* 반응형 디자인 */
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    min-height: auto;
+  }
+  
+  .logo img {
+    height: 50px;
+  }
+  
+  .title-section {
+    position: static;
+    transform: none;
+    order: -1;
+  }
+  
+  .title {
+    font-size: 20px;
+    margin-bottom: 3px;
+  }
+  
+  .datetime {
+    font-size: 13px;
+  }
+  
+  .top-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .icon-image {
+    max-width: clamp(20px, 5vw, 30px);
+    max-height: clamp(20px, 5vh, 30px);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .header {
+    padding: 12px 20px;
+    min-height: 70px;
+  }
+  
+  .logo img {
+    height: 60px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .datetime {
+    font-size: 14px;
+  }
+  
+  .top-buttons {
+    gap: 10px;
+  }
+  
+  .icon-button {
+    padding: 10px 12px;
+    min-width: 70px;
+    font-size: 12px;
+  }
+  
+  .icon-image {
+    max-width: clamp(25px, 4vw, 40px);
+    max-height: clamp(25px, 4vh, 40px);
+  }
+}
+
+@media (min-width: 1201px) and (max-width: 1400px) {
+  .header {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+}
+
+/* 1600px 이상 */
+@media (min-width: 1600px) {
+  .title {
+    font-size: clamp(24px, 2.2vw, 36px);
+  }
+  
+  .datetime {
+    font-size: clamp(16px, 1.4vw, 24px);
+  }
+  
+  .icon-image {
+    max-width: clamp(35px, 3vw, 55px);
+    max-height: clamp(35px, 3.5vh, 55px);    
+  }
+}
+
+/* 2000px 이상 */
+@media (min-width: 2000px) {
+  .title {
+    font-size: clamp(28px, 2.5vw, 42px);
+  }
+  
+  .datetime {
+    font-size: clamp(18px, 1.6vw, 28px);
+  }
+  
+  .icon-image {
+    max-width: clamp(40px, 3.5vw, 65px);
+    max-height: clamp(40px, 4vh, 65px);
+  }
+}

@@ -1,0 +1,212 @@
+/* 좌측 패널 기본 스타일 */
+.left-panel {
+  width: clamp(260px, 13vw, 300px);  
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.5vh, 45px);
+  padding-bottom: clamp(15px, 1.8vh, 25px);
+  flex-shrink: 0;
+  height: 100%;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+/* 시스템 정보 섹션 */
+.system-info {
+  background: #494949;
+  border-radius: 15px;
+  padding: clamp(18px, 2vh, 35px);
+  backdrop-filter: blur(10px);
+  min-height: clamp(220px, 26vh, 320px);
+  max-height: clamp(280px, 35vh, 400px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.system-info h3 {
+  font-size: clamp(15px, 1.1vw, 22px);
+  margin-bottom: clamp(18px, 2.5vh, 45px);
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(7px, 0.8vh, 12px);
+}
+
+.info-label {
+  font-size: clamp(12px, 0.9vw, 17px);
+  color: #ccc;
+}
+
+.info-value {
+  background: rgba(255, 255, 255, 0.1);
+  padding: clamp(7px, 0.8vh, 12px) clamp(10px, 1.2vw, 20px);
+  border-radius: 8px;
+  font-weight: bold;
+  width: clamp(150px, 15vw, 240px);
+  text-align: center;
+  font-size: clamp(11px, 0.9vw, 16px);
+}
+
+/* 연결 상태 */
+.connection-status {
+  color: white;
+  padding: clamp(9px, 1vh, 15px) clamp(14px, 1.6vw, 25px);
+  border-radius: 10px;
+  font-size: clamp(12px, 1vw, 19px);
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 0.6vw, 10px);
+  margin-top: auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.connection-status.connected {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.connection-status.disconnected {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.connection-indicator {
+  width: clamp(5px, 0.5vw, 10px);
+  height: clamp(5px, 0.5vw, 10px);
+  border-radius: 50%;
+}
+
+.connection-status.connected .connection-indicator {
+  background: #90EE90;
+}
+
+.connection-status.disconnected .connection-indicator {
+  background: #FFB3B3;
+  animation: pulse 2s infinite;
+}
+
+/* 알람 섹션 */
+.alarm-section {
+  background: #494949;
+  border-radius: 15px;
+  padding: clamp(18px, 2vh, 35px);
+  backdrop-filter: blur(10px);
+  flex: 1;
+  min-height: clamp(180px, 19vh, 280px);
+  max-height: clamp(300px, 38vh, 480px);
+  overflow-y: auto;
+}
+
+.alarm-section h3 {
+  font-size: clamp(15px, 1.1vw, 22px);
+  margin-bottom: clamp(13px, 1.6vh, 24px);
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(10px, 1.2vh, 16px) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: clamp(11px, 0.9vw, 16px);
+}
+
+.alarm-item:last-child {
+  border-bottom: none;
+}
+
+/* 상태 인디케이터 */
+.status-indicator {
+  width: clamp(9px, 0.7vw, 13px);
+  height: clamp(9px, 0.7vw, 13px);
+  border-radius: 50%;
+  margin-left: clamp(7px, 0.7vw, 12px);
+}
+
+.status-normal {
+  background: #4CAF50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.status-active {
+  background: #FF0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.status-inactive {
+  background: #666;
+}
+
+/* 애니메이션 */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* 반응형 미디어 쿼리 */
+
+/* 대형 화면 */
+@media (min-width: 1600px) {
+  .left-panel {
+    width: clamp(350px, 21vw, 500px);
+  }
+}
+
+/* 초대형 화면 */
+@media (min-width: 2000px) {
+  .left-panel {
+    width: clamp(380px, 24vw, 550px);
+  }
+  
+  .system-info h3,
+  .alarm-section h3 {
+    font-size: clamp(16px, 1.3vw, 26px);
+  }
+}
+
+/* 낮은 높이 화면 최적화 */
+@media (max-height: 800px) {
+  .system-info {
+    min-height: clamp(180px, 24vh, 240px);
+    max-height: clamp(240px, 32vh, 300px);
+  }
+  
+  .alarm-section {
+    min-height: clamp(140px, 16vh, 220px);
+    max-height: clamp(220px, 36vh, 340px);
+  }
+}
+
+@media (max-height: 600px) {
+  .left-panel {
+    gap: clamp(10px, 1.8vh, 18px);
+  }
+  
+  .system-info {
+    min-height: clamp(130px, 20vh, 170px);
+    max-height: clamp(170px, 28vh, 210px);
+    padding: clamp(12px, 1.8vh, 18px);
+  }
+  
+  .alarm-section {
+    min-height: clamp(100px, 14vh, 150px);
+    max-height: clamp(150px, 24vh, 200px);
+    padding: clamp(12px, 1.8vh, 18px);
+  }
+}

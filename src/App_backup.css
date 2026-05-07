@@ -1,0 +1,962 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;                      /* 추가 */
+  background: #353535;
+  overflow-x: hidden;               /* 추가: 가로 스크롤 방지 */
+}
+
+#root {
+  height: 100%;
+  width: 100%;                      /* 추가 */
+  background: #353535;
+  min-height: 100vh;                /* 추가 */
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  font-family: 'Arial', sans-serif;
+  background: #353535;
+  height: 100%;
+  min-height: calc(100vh - 100px);  /* 추가 */
+  color: white;
+}
+
+.header {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-left: 5.5vw;
+  padding-right: 110px;
+  position: relative;
+  z-index: 10;
+}
+
+.logo-section {
+  width: 300px;                     /* 고정 너비 설정 */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  max-width: 200px;
+  max-height: 50px;
+  width: auto;
+  height: auto;
+  margin-left: 30px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.0);
+  padding: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  padding-left: 90px;
+  border-radius: 8px;
+}
+
+
+.title-section {
+  position: absolute;               /* 추가: 절대 위치 */
+  left: 50%;                        /* 추가: 왼쪽에서 50% */
+  transform: translateX(-50%);      /* 추가: 자신의 너비의 50%만큼 왼쪽으로 이동 */
+  text-align: center;
+  z-index: 1;                       /* 추가: z-index 설정 */
+}
+
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.datetime {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.top-buttons {
+  width: 300px;                     /* 고정 너비 설정 (logo-section과 동일) */
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;        /* 추가: 오른쪽 정렬 */
+}
+
+.icon-button {
+  width: 100px;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.0);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.icon-button.selected {
+  background: rgba(80, 178, 210, 0.3);
+  border: 2px solid #50B2D2;
+}
+
+.icon-image {
+  max-width: 40px;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+  margin-bottom: 8px;
+  object-fit: contain;
+  flex-shrink: 0;  
+}
+
+.main-content {
+  display: flex;
+  height: calc(100vh - 120px);      /* 100px → 120px (여유 공간) */
+  min-height: calc(100vh - 120px);  /* 최소 높이도 보장 */
+  padding: 30px 20px 20px 20px;
+  gap: 30px;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  background: #353535;              /* 배경색 명시적 지정 */
+}
+
+.left-panel {
+   width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-bottom: 20px;
+  flex-shrink: 0; 
+}
+
+.system-info {
+  background: #494949;
+  border-radius: 15px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.system-info h3 {
+  font-size: 18px;
+  margin-bottom: 40px;
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.info-label {
+  font-size: 16px;
+  color: #ccc;
+}
+
+.info-value {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: 220px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.connection-status {
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.connection-status.connected {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.connection-status.disconnected {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.connection-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.connection-status.connected .connection-indicator {
+  background: #90EE90;
+}
+
+.connection-status.disconnected .connection-indicator {
+  background: #FFB3B3;
+  animation: pulse 2s infinite;
+}
+
+.alarm-section {
+  background: #494949;
+  border-radius: 15px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  flex: 1;
+  max-height: 450px;
+  /* height: 600px; */
+}
+
+.alarm-section h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 15px;
+}
+
+.alarm-item:last-child {
+  border-bottom: none;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-left: 10px;
+}
+
+.status-normal {
+  background: #4CAF50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.status-active {
+  background: #FF0000;
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.status-inactive {
+  background: #666;
+}
+
+.right-panel {
+  flex:1;
+  max-width: none;
+  /* width: calc(100vw - 350px - 60px - 20px); 계산된 고정 너비 */
+  max-width: 1300px;                /* 최대 너비 제한 */
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;                   /* 추가: 크기 고정 */
+}
+
+.exit-section {
+  background: rgba(0, 0, 0, 0.0);
+  border-radius: 15px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+}
+
+.exit-btn {          
+  background: linear-gradient(135deg, #d32f2f, #b71c1c);
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+  width: 100%;
+  max-width: 400px;
+  min-height: 55px;
+  height: 75px;
+}
+
+.exit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+}
+
+.exit-btn::before {
+  content: '→';
+  font-size: 20px;
+  transform: rotate(180deg);
+}
+
+/* 다이어그램 스타일 */
+.diagram-container {
+  padding: 10px;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  color: white;
+  box-sizing: border-box;
+  flex: 1;
+  display: flex;
+  flex-direction: column;  
+  background: #494949;
+}
+
+.data-grid {  
+  padding: 10px;
+  flex: 1;
+  margin: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  height: 100%;
+}
+
+.data-section {
+  background: #353535;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: 12px;
+  gap: 25px;
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  max-width: 1200;
+  margin: 0 auto;
+}
+
+@media (min-width: 1600px) {
+  .data-section {
+    max-width: 1400px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .data-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .data-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.data-item {
+  background: #494949;
+  border-radius: 12px;
+  padding: 15px 15px 15px 0;
+  display: grid;
+  grid-template-columns: 0.25fr 0.75fr;
+  grid-template-rows: 2fr 1.2fr;
+  gap: 0px 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  min-height: 120px;
+  max-height: 180px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.data-item:hover {
+  background: rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.data-icon-image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  opacity: 0.9;  
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0);
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  margin-bottom: 8px;
+}
+
+.data-icon-fallback {
+  width: 140px;
+  height: 140px;  
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  font-size: 28px;
+}
+
+.data-title {
+  font-size: 18px;
+  color: white;
+  line-height: 1.3;
+  font-weight: 500;
+  margin: 0;
+  overflow: hidden;
+  word-break: break-word;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: stretch;  
+  display: flex;
+  align-items: flex-start;
+  padding-top: 15px;
+}
+
+.data-value-container {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  padding: 10px 80px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  justify-self: start;
+  margin-bottom: 35px;
+  width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.data-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+}
+
+.data-unit {
+  margin-left: 2px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.toggle-switch {
+  width: 60px;
+  height: 30px;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  margin-right: 8px;
+  margin-bottom: 30px;
+}
+
+.toggle-switch.on {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+
+.toggle-switch.off {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.toggle-slider {
+  width: 26px;
+  height: 26px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch.on .toggle-slider {
+  transform: translateX(30px);
+}
+
+.toggle-switch.off .toggle-slider {
+  transform: translateX(2px);
+}
+
+/* 그래프 스타일 */
+.graph-container {
+  display: flex;
+  flex-direction: column;
+  height: 900px;
+  width: 100%;
+  padding: 20px;
+  background: #494949;
+  color: white;
+}
+
+.graph-layout {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  gap: 20px;
+}
+
+.graph-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+}
+
+.graph-sidebar {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-chart {
+  flex: 1;
+  min-height: 400px;
+  width: 100%;
+  height: 600px;
+}
+
+.graph-controls {
+  margin-bottom: 20px;
+}
+
+.graph-controls h3 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.controls-row {
+  margin-bottom: 15px;
+}
+
+
+.sensor-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sensor-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.sensor-checkbox:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.checkbox-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.sensor-checkboxes-scroll {
+  display: grid;                         
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 8px;
+  max-height: 140px;                     
+  overflow-y: auto;
+  padding: 10px;                         
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  height: 300px;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.map-page-container {
+  display: flex;
+  height: 900px;
+  width: 100%;
+  gap: 20px;
+  padding: 20px;
+  background: #494949;
+}
+
+/* 왼쪽 지도 섹션 */
+.map-section {
+  flex: 1;
+  background: #353535;
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid #444;
+  color: white;
+  overflow: hidden;
+}
+
+.map-section h3 {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #444;
+}
+
+.map-section p {
+  color: #cccccc;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* 오른쪽 카메라 섹션 */
+.camera-section {
+  flex: 1;
+  background: #353535;
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid #444;
+  color: white;
+  overflow: hidden;
+}
+
+.camera-section h3 {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #444;
+}
+
+.camera-section p {
+  color: #cccccc;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .map-page-container {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+  }
+  
+  .map-section,
+  .camera-section {
+    flex: none;
+    height: 300px;
+  }
+}
+
+/* 공통 스타일 */
+.map-section,
+.camera-section {
+  transition: all 0.3s ease;
+}
+
+.map-section:hover,
+.camera-section:hover {
+  border-color: #666;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.map-page-container {
+  display: flex;
+  gap: 20px;
+  height: 100%;
+  padding: 20px;
+}
+
+/* 지도 섹션 */
+.map-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.map-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+}
+
+/* GPS 컨트롤 버튼 */
+.gps-controls {
+  display: flex;
+  gap: 10px;
+}
+
+
+/* 지도 컨테이너 */
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+}
+
+/* GPS 상태 오버레이 */
+.gps-status-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  font-size: 14px;
+  min-width: 200px;
+  backdrop-filter: blur(10px);
+}
+
+.gps-status-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.gps-status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.gps-status-indicator.connected {
+  background-color: #28a745;
+  box-shadow: 0 0 6px rgba(40, 167, 69, 0.5);
+}
+
+.gps-status-indicator.disconnected {
+  background-color: #dc3545;
+  box-shadow: 0 0 6px rgba(220, 53, 69, 0.5);
+}
+
+.gps-status-details {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.gps-status-details div {
+  margin-bottom: 2px;
+}
+
+/* 카메라 섹션 */
+.camera-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-section h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 18px;
+}
+
+.camera-container {
+  width: 100%;
+  height: 100%;
+  background-color: #f5f5f5;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.camera-placeholder {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  text-align: center;
+  color: #666;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.camera-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.camera-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.camera-subtitle {
+  font-size: 14px;
+  color: #999;
+}
+
+/* Leaflet 지도 스타일 개선 */
+.leaflet-container {
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.leaflet-popup-content {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+  .map-page-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .map-section,
+  .camera-section {
+    flex: none;
+    height: 45vh;
+  }
+  
+  .gps-status-overlay {
+    position: static;
+    margin-top: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 768px) {
+  .map-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  
+  .gps-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .gps-btn {
+    flex: 1;
+    padding: 10px;
+  }
+  
+  .camera-placeholder {
+    padding: 20px;
+  }
+  
+  .camera-icon {
+    font-size: 36px;
+  }
+}

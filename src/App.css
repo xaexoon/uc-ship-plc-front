@@ -1,38 +1,167 @@
-.App {
-  text-align: center;
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #353535;
+  overflow-x: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+#root {
+  height: 100%;
+  width: 100%;
+  background: #353535;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  font-family: 'Arial', sans-serif;
+  background: #353535;
+  height: 100%;
+  min-height: calc(100vh - 100px);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* ===================== 메인 콘텐츠 ===================== */
+
+.main-content {
+  display: flex;
+  height: calc(100vh - 120px);
+  max-height: calc(100vh - 120px);
+  padding: 30px 20px 20px 20px;
+  gap: 30px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  background: #353535;
+  overflow-y: auto;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ===================== 사이드바 (왼쪽 패널) ===================== */
+
+
+/* ===================== 오른쪽 패널 ===================== */
+
+.right-panel {
+  flex: 1;  
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  min-width: 600px;
+  height: 100%;
+  max-height: calc(100vh - 140px);
+}
+
+
+/* ===================== 미디어 쿼리 ===================== */
+
+
+
+
+/* 화면 높이별 조정 */
+
+@media (max-height: 800px) {
+  .system-info {
+    min-height: 200px;
+    max-height: 280px;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .alarm-section {
+    min-height: 150px;
+    max-height: 250px;
   }
+  
+  .data-item {
+    min-height: 100px;
+    max-height: 140px;
+  }
+  
+  .data-section {
+    gap: 15px;
+    padding: 20px;
+  }
+}
+
+@media (max-height: 600px) {
+  
+  .system-info {
+    min-height: 150px;
+    max-height: 200px;
+    padding: 15px;
+  }
+  
+  .alarm-section {
+    min-height: 120px;
+    max-height: 180px;
+    padding: 15px;
+  }
+  
+  .exit-section {
+    padding: 10px;
+  }
+  
+  .exit-btn {
+    height: 45px;
+    min-height: 45px;
+  }
+  
+  .data-item {
+    min-height: 80px;
+    max-height: 110px;
+    padding: 10px;
+  }
+  
+  .data-section {
+    gap: 10px;
+    padding: 15px;
+  }
+}
+
+/* ===================== 그리드 반응형 ===================== */
+
+@media (min-width: 1600px) {
+  .data-section {
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(25px, 3vh, 35px);
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .data-section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 800px) and (max-width: 1199px) {
+  .data-section {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(15px, 2vh, 20px);
+  }
+}
+
+@media (max-width: 799px) {
+  .data-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================== 애니메이션 ===================== */
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
 }

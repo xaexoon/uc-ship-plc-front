@@ -1,0 +1,360 @@
+/* components/MapPage/MapPage.css - 현재 MapPage.js 구조에 맞게 정리 */
+
+/* 메인 컨테이너 - 기존 App.js 스타일과 일치 */
+.map-page-container {
+  display: flex;
+  height: 900px;  /* 기존 App.js와 동일한 고정 높이 */
+  width: 100%;
+  gap: 20px;      /* 기존 App.js와 동일한 간격 */
+  padding: 20px;  /* 기존 App.js와 동일한 패딩 */
+  background: #494949; /* 기존 App.js와 동일한 배경색 */
+}
+
+/* 왼쪽 지도 섹션 */
+.map-section {
+  flex: 1;
+  background: #353535;
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid #444;
+  color: white;
+  overflow: hidden;
+  position: relative;
+  height: 100%; /* 부모 높이에 맞춤 */
+  display: flex;
+  flex-direction: column;
+}
+
+.map-section h3 {
+  margin: 0;
+  padding: 0 0 15px 0;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  border-bottom: 2px solid #444;
+  flex-shrink: 0; /* 헤더 크기 고정 */
+  height: 50px; /* 헤더 높이 고정 */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+/* 오른쪽 카메라 섹션 */
+.camera-section {
+  flex: 1;
+  background: #353535;
+  border-radius: 10px;
+  padding: 25px;
+  border: 1px solid #444;
+  color: white;
+  overflow: hidden;
+  position: relative;
+  height: 100%; /* 부모 높이에 맞춤 */
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-section h3 {
+  margin: 0;
+  padding: 0 0 15px 0;
+  font-size: 20px;
+  color: #ffffff;
+  text-align: center;
+  border-bottom: 2px solid #444;
+  flex-shrink: 0; /* 헤더 크기 고정 */
+  height: 50px; /* 헤더 높이 고정 */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+/* 지도 콘텐츠 영역 */
+.map-content {
+  flex: 1; /* 나머지 공간 모두 사용 */
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  height: calc(100% - 50px); /* 헤더 높이를 제외한 나머지 */
+}
+
+/* 카카오맵 래퍼 */
+.map-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  border: 2px solid #ddd !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.kakao-map {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  border-radius: 6px !important;
+  outline: none !important;
+}
+
+/* 카메라 콘텐츠 영역 */
+.camera-content {
+  flex: 1; /* 남은 공간을 모두 사용 */
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  height: calc(100% - 50px); /* 헤더 높이를 제외한 나머지 */
+}
+
+/* 카메라 컨테이너 - 꽉 차도록 수정 */
+.camera-container {
+  width: 100% !important;
+  height: 100% !important; /* 부모 영역 전체 사용 */
+  background-color: #000; /* 검은 배경으로 변경 */
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 카메라 스트림 컨테이너 */
+.camera-stream-container {
+  flex: 1 !important;
+  width: 100% !important;
+  background: #000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* 카메라 플레이스홀더 */
+.camera-placeholder {
+  flex: 1 !important;
+  width: 100% !important;
+  background: #f8f9fa !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* 카메라 스트림 이미지 */
+.camera-stream {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important; /* 영역을 꽉 채움 (일부가 잘릴 수 있음) */
+  display: block !important;
+}
+
+/* 카메라 로딩 상태 */
+.camera-loading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 12px !important;
+  color: #fff !important;
+}
+
+.camera-loading-spinner {
+  width: 40px !important;
+  height: 40px !important;
+  border: 3px solid rgba(255, 255, 255, 0.3) !important;
+  border-top: 3px solid #fff !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+}
+
+.camera-loading-text {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #fff !important;
+}
+
+/* 카메라 에러 상태 */
+.camera-error {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: #fff !important;
+  text-align: center !important;
+  padding: 20px !important;
+}
+
+.camera-error-icon {
+  font-size: 32px !important;
+}
+
+.camera-error-title {
+  font-size: 16px !important;
+  font-weight: bold !important;
+  color: #ff6b6b !important;
+}
+
+.camera-error-message {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: #ccc !important;
+}
+
+/* LIVE 표시 */
+.live-indicator {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 10 !important;
+}
+
+.live-badge {
+  background: rgba(220, 53, 69, 0.9) !important;
+  color: white !important;
+  padding: 4px 8px !important;
+  border-radius: 12px !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  animation: pulse 1.5s infinite !important;
+}
+
+/* 로딩/에러 메시지 (카카오맵용) */
+.loading-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  font-size: 16px;
+  z-index: 1000;
+}
+
+.api-error-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffebee;
+  color: #c62828;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ef5350;
+  text-align: center;
+  z-index: 1000;
+}
+
+/* 섹션 호버 효과 */
+.map-section,
+.camera-section {
+  transition: all 0.3s ease;
+}
+
+.map-section:hover,
+.camera-section:hover {
+  border-color: #666;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 애니메이션 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1200px) {
+  .map-page-container {
+    flex-direction: column;
+    gap: 15px;
+    height: auto;
+    min-height: 900px;
+  }
+  
+  .map-section,
+  .camera-section {
+    flex: none;
+    height: 45vh;
+    min-height: 400px;
+  }
+  
+  .map-content,
+  .camera-content {
+    flex: 1;
+    height: calc(100% - 50px);
+  }
+}
+
+@media (max-width: 768px) {
+  .map-page-container {
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .map-section,
+  .camera-section {
+    flex: none;
+    height: 300px;
+    padding: 15px;
+  }
+  
+  .map-section h3,
+  .camera-section h3 {
+    height: 35px;
+    font-size: 16px;
+    padding: 0 0 10px 0;
+  }
+
+  .map-content,
+  .camera-content {
+    flex: 1;
+    height: calc(100% - 35px);
+  }
+}
+
+/* 더 작은 화면 */
+@media (max-width: 480px) {
+  .map-page-container {
+    padding: 5px;
+    gap: 5px;
+  }
+  
+  .map-section,
+  .camera-section {
+    height: 250px;
+    padding: 10px;
+  }
+  
+  .map-section h3,
+  .camera-section h3 {
+    font-size: 16px;
+    height: 30px;
+    padding: 0 0 8px 0;
+  }
+
+  .map-content,
+  .camera-content {
+    height: calc(100% - 30px);
+  }
+}
